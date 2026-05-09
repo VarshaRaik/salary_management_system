@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  full_name: MyString
+  job_title: MyString
+  department: MyString
+  country: MyString
+  salary: 9.99
+  email: MyString
+  hire_date: 2026-05-09
+
+two:
+  full_name: MyString
+  job_title: MyString
+  department: MyString
+  country: MyString
+  salary: 9.99
+  email: MyString
+  hire_date: 2026-05-09
