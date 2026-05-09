@@ -13,7 +13,7 @@ class CreateEmployees < ActiveRecord::Migration[8.0]
     end
 
     add_index :employees, :country
-    add_index :employees, [:job_title, :country]
+    add_index :employees, [ :job_title, :country ]
     add_index :employees, :email, unique: true
     add_index :employees, :department
   end
