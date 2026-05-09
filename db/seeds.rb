@@ -8,6 +8,16 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+# ---- Create default HR Manager user ----
+puts "Creating default HR Manager user..."
+User.find_or_create_by!(email: "hr@company.com") do |user|
+  user.name = "HR Manager"
+  user.password = "password123"
+  user.password_confirmation = "password123"
+end
+puts "Default user: hr@company.com / password123"
+
+
 # ============================================================
 # Seed Script — 10,000 Employees (Performance Optimized)
 # Uses insert_all for bulk inserts instead of individual creates

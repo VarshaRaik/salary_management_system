@@ -5,6 +5,37 @@ const API = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
+// ---- JWT Token Interceptor ----
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "/";
+    }
+    return Promise.reject(error);
+  }
+);
+
+// ---- Auth ----
+export const login = (email, password) =>
+  API.post("/auth/login", { email, password }).then((res) => res.data);
+
+export const signup = (data) =>
+  API.post("/auth/signup", data).then((res) => res.data);
+
+export const getMe = () =>
+  API.get("/auth/me").then((res) => res.data);
+
 // ---- Employees CRUD ----
 export const getEmployees = (params = {}) =>
   API.get("/employees", { params }).then((res) => res.data);

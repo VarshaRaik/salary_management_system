@@ -2,6 +2,11 @@ Rails.application.routes.draw do
   # API routes
   namespace :api do
     namespace :v1 do
+      # Auth
+      post "auth/signup", to: "auth#signup"
+      post "auth/login",  to: "auth#login"
+      get  "auth/me",     to: "auth#me"
+
       resources :employees
 
       # Salary Insights

@@ -1,10 +1,14 @@
 require "test_helper"
 
 class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @headers = auth_headers
+  end
+
   # ---- BY COUNTRY ----
 
   test "by_country returns stats for all countries" do
-    get api_v1_insights_by_country_url
+    get api_v1_insights_by_country_url, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -12,7 +16,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "by_country filters by specific country" do
-    get api_v1_insights_by_country_url, params: { country: "India" }
+    get api_v1_insights_by_country_url, params: { country: "India" }, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -29,7 +33,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   # ---- BY JOB TITLE ----
 
   test "by_job_title returns stats for job title in country" do
-    get api_v1_insights_by_job_title_url, params: { country: "India", job_title: "Software Engineer" }
+    get api_v1_insights_by_job_title_url, params: { country: "India", job_title: "Software Engineer" }, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -40,7 +44,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "by_job_title returns all when no filters" do
-    get api_v1_insights_by_job_title_url
+    get api_v1_insights_by_job_title_url, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -50,7 +54,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   # ---- BY DEPARTMENT ----
 
   test "by_department returns stats for all departments" do
-    get api_v1_insights_by_department_url
+    get api_v1_insights_by_department_url, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -58,7 +62,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "by_department filters by specific department" do
-    get api_v1_insights_by_department_url, params: { department: "Engineering" }
+    get api_v1_insights_by_department_url, params: { department: "Engineering" }, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -69,7 +73,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   # ---- HEADCOUNT ----
 
   test "headcount returns employee count per country" do
-    get api_v1_insights_headcount_url
+    get api_v1_insights_headcount_url, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -82,7 +86,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "headcount filters by country" do
-    get api_v1_insights_headcount_url, params: { country: "India" }
+    get api_v1_insights_headcount_url, params: { country: "India" }, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
@@ -93,7 +97,7 @@ class Api::V1::InsightsControllerTest < ActionDispatch::IntegrationTest
   # ---- SUMMARY ----
 
   test "summary returns org-wide stats" do
-    get api_v1_insights_summary_url
+    get api_v1_insights_summary_url, headers: @headers
     assert_response :success
 
     json = JSON.parse(response.body)
