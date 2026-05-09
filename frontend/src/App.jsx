@@ -22,7 +22,7 @@ function AppLayout({ user, onLogout }) {
     <Layout style={{ minHeight: "100vh" }}>
       <Header style={{ display: "flex", alignItems: "center" }}>
         <div style={{ color: "#fff", fontSize: 18, fontWeight: "bold", marginRight: 40 }}>
-          💰 Salary Manager
+          💰 Salary Management
         </div>
         <Menu
           theme="dark"
