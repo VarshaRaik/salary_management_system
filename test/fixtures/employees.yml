@@ -1,19 +1,48 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  full_name: MyString
-  job_title: MyString
-  department: MyString
-  country: MyString
-  salary: 9.99
-  email: MyString
-  hire_date: 2026-05-09
+# Test fixtures for Employee model
 
-two:
-  full_name: MyString
-  job_title: MyString
-  department: MyString
-  country: MyString
-  salary: 9.99
-  email: MyString
-  hire_date: 2026-05-09
+rahul:
+  full_name: Rahul Sharma
+  job_title: Software Engineer
+  department: Engineering
+  country: India
+  salary: 1200000.00
+  email: rahul.sharma@example.com
+  hire_date: 2022-01-15
+
+priya:
+  full_name: Priya Patel
+  job_title: Software Engineer
+  department: Engineering
+  country: India
+  salary: 1500000.00
+  email: priya.patel@example.com
+  hire_date: 2021-06-01
+
+john:
+  full_name: John Smith
+  job_title: Product Manager
+  department: Product
+  country: USA
+  salary: 120000.00
+  email: john.smith@example.com
+  hire_date: 2020-03-10
+
+jane:
+  full_name: Jane Doe
+  job_title: Designer
+  department: Design
+  country: USA
+  salary: 95000.00
+  email: jane.doe@example.com
+  hire_date: 2023-07-20
+
+akira:
+  full_name: Akira Tanaka
+  job_title: Software Engineer
+  department: Engineering
+  country: Japan
+  salary: 8000000.00
+  email: akira.tanaka@example.com
+  hire_date: 2019-11-05
